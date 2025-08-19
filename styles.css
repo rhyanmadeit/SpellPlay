@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Baloo 2', cursive;
+  background: linear-gradient(to bottom right, #fffae3, #ffe4ec);
+  color: #333;
+}
+
+.app-header {
+  background: #FFD93D;
+  padding: 20px;
+  border-bottom: 4px solid #FF69B4;
+  text-align: center;
+}
+
+h1 {
+  font-size: 32px;
+  color: #FF69B4;
+}
+
+.tagline {
+  color: #444;
+}
+
+.topnav {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 2px solid #FF69B4;
+  background: #fff;
+  justify-content: center;
+}
+
+.tab-btn {
+  background: #fff3cd;
+  border: 2px solid #FF69B4;
+  border-radius: 20px;
+  padding: 12px 16px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.tab-btn.active {
+  background: #FF69B4;
+  color: white;
+}
+
+.tab-btn:hover {
+  transform: scale(1.05);
+}
+
+.card {
+  background: white;
+  border: 3px dashed #FFD93D;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button.primary {
+  background: #77DD77;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 20px;
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+button.primary:hover {
+  transform: scale(1.1);
+}
+
+button.ghost {
+  background: #87CEFA;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 20px;
+  color: white;
+}
+
+button.danger {
+  background: #FF6B6B;
+  border-radius: 25px;
+  padding: 12px 20px;
+  color: white;
+}
+
+.feedback {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 24px;
+  color: #6b7280;
+}

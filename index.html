@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SpellPlay — Weekly Spelling Games</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="app-header">
+    <h1>🧠 SpellPlay</h1>
+    <p class="tagline">Turn weekly spelling lists into games</p>
+  </header>
+
+  <nav class="topnav">
+    <button class="tab-btn active" data-tab="list">Word List</button>
+    <button class="tab-btn" data-tab="scramble">Scramble</button>
+    <button class="tab-btn" data-tab="mcq">Multiple Choice</button>
+    <button class="tab-btn" data-tab="bee">Spelling Bee</button>
+    <button class="tab-btn" data-tab="stats">Progress</button>
+  </nav>
+
+  <main>
+    <!-- Word List Tab -->
+    <section id="tab-list" class="tab active">
+      <h2>Enter this week's words</h2>
+      <p>Paste or type one word per line (max 25 for this demo)</p>
+      <textarea id="wordsInput" rows="10" placeholder="cat
+dog
+because
+friend
+beautiful"></textarea>
+      <div class="row">
+        <button id="saveWords" class="primary">Save List</button>
+        <button id="sampleWords" class="ghost">Load Sample</button>
+        <span id="saveMsg" class="muted"></span>
+      </div>
+
+      <div class="card">
+        <h3>Current list</h3>
+        <ol id="currentList"></ol>
+      </div>
+    </section>
+
+    <!-- Scramble Game -->
+    <section id="tab-scramble" class="tab">
+      <h2>Scramble</h2>
+      <p>Unscramble the letters to make the word.</p>
+      <div class="card game">
+        <div class="question">
+          <span id="scrambleNum" class="badge"></span>
+          <div id="scramblePrompt" class="prompt"></div>
+        </div>
+        <input id="scrambleAnswer" type="text" placeholder="Type the word"/>
+        <div class="row">
+          <button id="scrambleCheck" class="primary">Check</button>
+          <button id="scrambleSkip" class="ghost">Skip</button>
+          <button id="scrambleNew" class="ghost">New Round</button>
+        </div>
+        <div id="scrambleFeedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- Multiple Choice -->
+    <section id="tab-mcq" class="tab">
+      <h2>Multiple Choice</h2>
+      <p>Pick the correctly spelled word.</p>
+      <div class="card game">
+        <div class="question">
+          <span id="mcqNum" class="badge"></span>
+          <div id="mcqPrompt" class="prompt">Which is correct?</div>
+        </div>
+        <div id="mcqOptions" class="options"></div>
+        <div class="row">
+          <button id="mcqNext" class="ghost">Next</button>
+        </div>
+        <div id="mcqFeedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- Spelling Bee -->
+    <section id="tab-bee" class="tab">
+      <h2>Spelling Bee</h2>
+      <p>Click “Say it” to hear the word. Type what you hear.</p>
+      <div class="card game">
+        <div class="question">
+          <span id="beeNum" class="badge"></span>
+          <div class="row">
+            <button id="beeSpeak" class="primary">🔊 Say it</button>
+            <select id="voiceSelect" title="Voice"></select>
+          </div>
+        </div>
+        <input id="beeAnswer" type="text" placeholder="Spell the word"/>
+        <div class="row">
+          <button id="beeCheck" class="primary">Check</button>
+          <button id="beeNext" class="ghost">Next</button>
+        </div>
+        <div id="beeFeedback" class="feedback"></div>
+      </div>
+      <p class="muted">Uses your browser's text‑to‑speech. Works best in Chrome, Edge, or Safari.</p>
+    </section>
+
+    <!-- Progress -->
+    <section id="tab-stats" class="tab">
+      <h2>Progress</h2>
+      <div class="card">
+        <div id="statsSummary"></div>
+        <table class="stats-table">
+          <thead><tr><th>Word</th><th>Correct</th><th>Missed</th></tr></thead>
+          <tbody id="statsBody"></tbody>
+        </table>
+        <div class="row">
+          <button id="resetStats" class="danger">Reset Progress</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Prototype v0.1 — Local only (no sign‑in)</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
